@@ -1,73 +1,87 @@
 import { Handle, Position } from "reactflow";
 import { Sun } from "lucide-react";
 
-interface StartNodeProps {
-  data: {
-    label?: string;
-  };
-}
-
-export function StartNode({ data }: StartNodeProps) {
-  // Circle diameter: 120px
-  // Square that fits inside: diagonal = diameter, so side = diameter / √2 ≈ 85px
-  const squareSize = 85;
-  
+export function StartNode({ data }: { data: { label?: string } }) {
   return (
     <div
-      className="flex items-center justify-center relative"
+      className="relative"
       style={{
-        width: "120px",
-        height: "120px",
+        width: "130px",
+        height: "130px",
         borderRadius: "50%",
-        backgroundColor: "#363946", // Dark gray-blue background
-        border: "2px solid #4a5568", // Subtle lighter border
-        boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)",
+        backgroundColor: "#1F2A3A",            // deep navy like screenshot
+        border: "3px solid #233346",           // slightly lighter outline
+        boxShadow: "0 6px 18px rgba(0,0,0,0.45)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
         color: "#ffffff",
-        overflow: "hidden", // Ensure content stays within circle
       }}
     >
-      {/* Square container inside circle - perfectly centered */}
-      <div 
-        className="flex flex-col items-center justify-center"
-        style={{
-          width: `${squareSize}px`,
-          height: `${squareSize}px`,
-          position: "absolute",
-          top: "50%",
-          left: "50%",
-          transform: "translate(-50%, -50%)",
-          zIndex: 10,
-        }}
-      >
-        {/* Sun Icon - Centered at top */}
-        <div className="mb-2" style={{ flexShrink: 0, display: "flex", justifyContent: "center", alignItems: "center" }}>
-          <Sun size={20} color="#ffffff" />
-        </div>
-        
-        {/* Text Label - Centered */}
-        <div 
-          className="font-bold text-center break-words"
-          style={{
-            fontSize: "13px",
-            color: "#ffffff",
-            wordWrap: "break-word",
-            overflowWrap: "break-word",
-            textShadow: "0 1px 2px rgba(0, 0, 0, 0.5)",
-            lineHeight: "1.2",
-            width: "100%",
-            textAlign: "center",
-          }}
-        >
-          {data.label || "Start"}
+      {/* Icon + label */}
+      <div style={{ textAlign: "center", lineHeight: 1.3 }}>
+        <Sun size={28} color="#ffffff" style={{ marginBottom: "6px" }} />
+        <div style={{ fontSize: "14px", fontWeight: 600 }}>
+          {data.label || "9:15 AM"}
         </div>
       </div>
-      
-      {/* Connection handles at cardinal points */}
-      <Handle id="top" type="source" position={Position.Top} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle id="bottom" type="source" position={Position.Bottom} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle id="left" type="source" position={Position.Left} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle id="right" type="source" position={Position.Right} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+
+      {/* Handles - white circles around the perimeter */}
+      <Handle
+        id="top"
+        type="source"
+        position={Position.Top}
+        style={{
+          width: 12,
+          height: 12,
+          background: "#ffffff",
+          borderRadius: "50%",
+          border: "2px solid #1F2A3A",
+          top: "-8px",
+        }}
+      />
+
+      <Handle
+        id="bottom"
+        type="source"
+        position={Position.Bottom}
+        style={{
+          width: 12,
+          height: 12,
+          background: "#ffffff",
+          borderRadius: "50%",
+          border: "2px solid #1F2A3A",
+          bottom: "-8px",
+        }}
+      />
+
+      <Handle
+        id="left"
+        type="source"
+        position={Position.Left}
+        style={{
+          width: 12,
+          height: 12,
+          background: "#ffffff",
+          borderRadius: "50%",
+          border: "2px solid #1F2A3A",
+          left: "-8px",
+        }}
+      />
+
+      <Handle
+        id="right"
+        type="source"
+        position={Position.Right}
+        style={{
+          width: 12,
+          height: 12,
+          background: "#ffffff",
+          borderRadius: "50%",
+          border: "2px solid #1F2A3A",
+          right: "-8px",
+        }}
+      />
     </div>
   );
 }
-
