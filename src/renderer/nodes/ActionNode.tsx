@@ -4,74 +4,118 @@ import { ShoppingCart } from "lucide-react";
 interface ActionNodeProps {
   data: {
     label?: string;
-    action?: {
-      type: "buy" | "sell";
-      optionType?: "call" | "put";
-      strike?: string;
-    };
   };
 }
 
 export function ActionNode({ data }: ActionNodeProps) {
-  const label = data.label || "Action";
+  const label = data.label || "Buy Call • ATM • 1 lot";
 
   return (
     <div
-      className="flex items-center justify-center relative rounded-lg"
+      className="relative flex items-center"
       style={{
-        width: "200px",
-        height: "100px",
-        backgroundColor: "#3b82f6", // Blue background
-        border: "3px solid #2563eb", // Darker blue border
-        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
-        color: "#ffffff",
+        width: "230px",
+        height: "64px",
+        borderRadius: "12px",
+        backgroundColor: "#D6E6FF",      // Light soft blue (matches screenshot)
+        border: "2px solid #4A8BFF",     // Slightly darker border
+        boxShadow:
+          "0px 4px 12px rgba(0,0,0,0.22)", // Same soft glowing shadow as screenshot
+        padding: "0 14px",
+        display: "flex",
+        alignItems: "center",
+        gap: "12px",
       }}
     >
-      {/* Shopping cart icon on the left */}
-      <div className="absolute left-3 flex items-center justify-center">
-        <ShoppingCart size={20} color="#ffffff" />
+      {/* Icon container */}
+      <div
+        style={{
+          width: "34px",
+          height: "34px",
+          borderRadius: "8px",
+          backgroundColor: "rgba(74,139,255,0.18)", // subtle light-blue block behind icon
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <ShoppingCart size={17} color="#2563eb" />
       </div>
 
-      {/* Label text - centered with left padding for icon */}
+      {/* Label text */}
       <div
-        className="font-bold text-center text-white break-words"
         style={{
+          fontWeight: 600,
           fontSize: "14px",
-          width: "100%",
-          padding: "0 12px 0 40px", // Left padding for icon
-          wordWrap: "break-word",
-          overflowWrap: "break-word",
-          lineHeight: "1.4",
+          color: "#1e3a8a", // deep blue text
+          lineHeight: 1.2,
+          whiteSpace: "nowrap",
         }}
       >
         {label}
       </div>
 
+      {/* Handles – identical to screenshot */}
       <Handle
         id="top"
         type="target"
         position={Position.Top}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #6b7280",
+          top: "-7px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        }}
       />
       <Handle
         id="bottom"
         type="source"
         position={Position.Bottom}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #6b7280",
+          bottom: "-7px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        }}
       />
       <Handle
         id="left"
         type="source"
         position={Position.Left}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #6b7280",
+          left: "-7px",
+          top: "50%",
+          transform: "translateY(-50%)",
+        }}
       />
       <Handle
         id="right"
         type="source"
         position={Position.Right}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #6b7280",
+          right: "-7px",
+          top: "50%",
+          transform: "translateY(-50%)",
+        }}
       />
     </div>
   );
 }
-
