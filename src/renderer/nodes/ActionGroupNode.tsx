@@ -4,72 +4,124 @@ import { Target } from "lucide-react";
 interface ActionGroupNodeProps {
   data: {
     label?: string;
-    actions?: Array<{
-      type: string;
-      value?: number;
-      unit?: string;
-    }>;
   };
 }
 
 export function ActionGroupNode({ data }: ActionGroupNodeProps) {
-  const label = data.label || "Action Group";
+  const label = data.label || "Target: 50% • SL: 10%";
 
   return (
     <div
-      className="flex items-center justify-center relative rounded-lg"
+      className="relative"
       style={{
-        width: "200px",
-        height: "100px",
-        backgroundColor: "#f97316", // Orange background
-        border: "3px solid #ea580c", // Darker orange border
-        boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)",
-        color: "#ffffff",
+        width: "240px",                 // adjust if you want wider/narrower
+        height: "62px",                 // matches the short rounded rect
+        borderRadius: 12,               // soft rounded corners
+        backgroundColor: "#FFF6E6",     // pale cream background
+        border: "3px solid #EA580C",    // orange outline (matches screenshot)
+        boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
+        display: "flex",
+        alignItems: "center",
+        padding: "0 16px",
+        gap: 12,
+        boxSizing: "border-box",
       }}
     >
-      {/* Target icon on the left */}
-      <div className="absolute left-3 flex items-center justify-center">
-        <Target size={20} color="#ffffff" />
+      {/* Icon container (left) */}
+      <div
+        style={{
+          width: 36,
+          height: 36,
+          borderRadius: 8,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "rgba(234,88,12,0.08)", // subtle orange wash behind icon
+          flexShrink: 0,
+        }}
+      >
+        <Target size={18} color="#EA580C" />
       </div>
 
-      {/* Label text - centered with left padding for icon */}
+      {/* Label */}
       <div
-        className="font-bold text-center text-white break-words"
         style={{
-          fontSize: "14px",
-          width: "100%",
-          padding: "0 12px 0 40px", // Left padding for icon
-          wordWrap: "break-word",
-          overflowWrap: "break-word",
-          lineHeight: "1.4",
+          fontWeight: 700,
+          fontSize: 14,
+          color: "#C2410C", // slightly darker orange for text contrast
+          lineHeight: 1.2,
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
         }}
       >
         {label}
       </div>
 
+      {/* Handles: small white discs with darker border, positioned just outside edges */}
       <Handle
         id="top"
         type="target"
         position={Position.Top}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #475569",
+          top: "-8px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 10,
+        }}
       />
       <Handle
         id="bottom"
         type="source"
         position={Position.Bottom}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #475569",
+          bottom: "-8px",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 10,
+        }}
       />
       <Handle
         id="left"
         type="source"
         position={Position.Left}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #475569",
+          left: "-8px",
+          top: "50%",
+          transform: "translateY(-50%)",
+          zIndex: 10,
+        }}
       />
       <Handle
         id="right"
         type="source"
         position={Position.Right}
-        className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors"
+        style={{
+          width: 10,
+          height: 10,
+          borderRadius: "50%",
+          background: "#ffffff",
+          border: "2px solid #475569",
+          right: "-8px",
+          top: "50%",
+          transform: "translateY(-50%)",
+          zIndex: 10,
+        }}
       />
     </div>
   );
