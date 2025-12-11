@@ -235,16 +235,16 @@ export function transformWorkflowToReactFlow(json: WorkflowJson) {
     };
     
     if (isRecheck) {
-      // RECHECK edges: dashed grey
-      edgeStyle.stroke = "#9ca3af";
+      // RECHECK edges: dashed white
+      edgeStyle.stroke = "#ffffff";
       edgeStyle.strokeDasharray = "5,5";
     } else if (isNo) {
-      // NO edges: solid grey (visible but distinct) - NOT dashed
-      edgeStyle.stroke = "#6b7280"; // Darker grey for NO edges
+      // NO edges: solid white - NOT dashed
+      edgeStyle.stroke = "#ffffff"; // White for NO edges
       // NO edges should be solid, not dashed
     } else {
-      // Normal edges: solid dark color (visible on white background)
-      edgeStyle.stroke = "#1f2937"; // Dark grey/black for visibility on white background
+      // Normal edges: solid white (visible on black background)
+      edgeStyle.stroke = "#ffffff"; // White for visibility on black background
     }
     
     const reactFlowEdge = {

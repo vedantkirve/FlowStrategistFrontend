@@ -74,7 +74,7 @@ function FlowchartRendererInner({ nodes: initialNodes, edges: initialEdges }: Fl
 
   console.log("edges-->>",edges)
   return (
-    <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", background: "white", minHeight: 0, minWidth: 0 }}>
+    <div style={{ width: "100%", height: "100%", position: "relative", display: "flex", flexDirection: "column", background: "#000000", minHeight: 0, minWidth: 0 }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -90,10 +90,10 @@ function FlowchartRendererInner({ nodes: initialNodes, edges: initialEdges }: Fl
         maxZoom={2}
       >
         <Background 
-          color="#374151" 
+          color="#ffffff" 
           gap={20}
           size={1}
-          style={{ opacity: 0.3 }}
+          style={{ opacity: 1 }}
         />
         <Controls 
           style={{

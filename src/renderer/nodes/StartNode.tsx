@@ -63,10 +63,10 @@ export function StartNode({ data }: StartNodeProps) {
       </div>
       
       {/* Connection handles at cardinal points */}
-      <Handle type="source" position={Position.Top} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="source" position={Position.Left} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="source" position={Position.Right} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="top" type="source" position={Position.Top} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="bottom" type="source" position={Position.Bottom} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="left" type="source" position={Position.Left} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="right" type="source" position={Position.Right} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
     </div>
   );
 }

@@ -72,10 +72,10 @@ export function EndNode({ data }: EndNodeProps) {
       </div>
       
       {/* Connection handles at cardinal points */}
-      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="target" position={Position.Bottom} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="target" position={Position.Left} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
-      <Handle type="target" position={Position.Right} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="top" type="target" position={Position.Top} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="bottom" type="target" position={Position.Bottom} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="left" type="target" position={Position.Left} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
+      <Handle id="right" type="target" position={Position.Right} className="w-3 h-3 bg-transparent border-2 border-white hover:border-blue-400 transition-colors" style={{ borderRadius: "50%", zIndex: 20 }} />
     </div>
   );
 }

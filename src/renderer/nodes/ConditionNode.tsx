@@ -85,10 +85,10 @@ export function ConditionNode({ data }: ConditionNodeProps) {
       </div>
       
       {/* Connection handles on all 4 sides */}
-      <Handle type="target" position={Position.Top} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
-      <Handle type="source" position={Position.Bottom} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
-      <Handle type="source" position={Position.Left} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
-      <Handle type="source" position={Position.Right} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
+      <Handle id="top" type="target" position={Position.Top} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
+      <Handle id="bottom" type="source" position={Position.Bottom} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
+      <Handle id="left" type="source" position={Position.Left} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
+      <Handle id="right" type="source" position={Position.Right} className="w-3 h-3 bg-white border-2 border-gray-600 hover:border-blue-500 transition-colors" />
     </div>
   );
 }
